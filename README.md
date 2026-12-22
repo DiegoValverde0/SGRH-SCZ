@@ -34,6 +34,15 @@ El sistema aplica la regla de dependencia **`Presentación -> Aplicación -> Dom
 
 Las 10 familias de estrategias de dominio/backend (RBAC, prioridad de rescate, guardas FSM, elegibilidad y ranking de hogares, esterilización, protocolo por especie, perfiles de scoring de adopción, alertas de bienestar y calendarios de hitos) junto con los **2 registros Strategy de la UI** (`RoleNavigationContext` y `statusBadgeRegistry`) se detallan en [`docs/06-PATRON-STRATEGY.md`](docs/06-PATRON-STRATEGY.md) y en [`docs/03-ARQUITECTURA-Y-BD.md`](docs/03-ARQUITECTURA-Y-BD.md#6-refactorización-con-patrón-de-diseño-strategy-fases-24).
 
+- **Públicos (`@Public()`, `4` rutas):** `GET /api/health` · `POST /api/auth/login` · `POST /api/auth/register` (solo `PostulanteAdoptante`, `>= 21` años) · `GET /api/contratos/verificar/:hashQr` (sin PII, `RNF-02`)
+- **Auth, Usuarios y Dashboard:** `GET /api/auth/me` · `GET/POST /api/usuarios` · `PATCH /api/usuarios/:id/estado` · `GET /api/dashboard/kpis`
+- **Catálogos (`CatalogosModule`):** `GET/POST/PATCH /api/veterinarias` · `GET/POST/PATCH /api/protocolos-sanitarios`
+- **Rescates y Animales:** `POST/GET /api/rescates` · `PATCH /api/rescates/:id/estado` · `GET /api/animales` · `GET /api/animales/:id` · `PUT /api/animales/:id/ficha` · `POST /api/animales/:id/evaluacion-conductual` · `POST /api/animales/:id/transicion`
+- **Hogares Temporales y Relevos:** `GET/POST /api/hogares` · `PATCH /api/hogares/:id/capacidad` · `GET /api/hogares/elegibles/:animalId` · `GET/POST /api/asignaciones-hogar` · `GET/POST /api/asignaciones-hogar/:id/bitacora` · `POST /api/asignaciones-hogar/:id/{finalizar,relevo}` · `GET /api/relevos` · `POST /api/relevos/:id/reasignar`
+- **Sanitario:** `GET /api/animales/:id/protocolo-sanitario` · `POST /api/animales/:id/{vacunas,esterilizacion,alta-medica}` · `POST /api/animales/:id/alta-medica/revocar`
+- **Adopciones y Contratos:** `POST/GET /api/solicitudes-adopcion` · `POST /api/solicitudes-adopcion/:id/{retirar,cuestionario,visita-domiciliaria,aprobar,contrato}` · `GET /api/contratos` · `GET /api/contratos/:id/pdf` (PDF `1.4` real con hash SHA-256 + URL QR pública, sin PII)
+- **Seguimiento y Alertas:** `GET /api/seguimiento/contratos/:contratoId` · `POST /api/seguimiento/hitos/:hitoId/reporte` · `POST /api/seguimiento/hitos/verificar-atrasos` · `GET/POST /api/seguimiento/alertas` · `PATCH /api/seguimiento/alertas/:id/resolver` · `POST /api/seguimiento/verificar-esterilizaciones` · `GET/POST /api/seguimiento/revocatorias` · `POST /api/seguimiento/revocatorias/:id/ejecutar`
+
 #### Rutas Principales de la Interfaz Web (`apps/web`, puerto `3000`)
 
 - **Públicas:** `/login` (inicio de sesión y auto-registro `PostulanteAdoptante`) · `/verificar/[hashQr]` (verificación QR sin PII, `RNF-02`)
@@ -50,15 +59,6 @@ Documentación de frontend: [`apps/web/README.md`](apps/web/README.md).
 - [06-PATRON-STRATEGY.md](docs/06-PATRON-STRATEGY.md) — Guía completa del patrón **Strategy** (diagramas Mermaid, 10 familias backend + 2 registros UI con `45` badges y ejemplo OCP)
 - [07-MODULOS-Y-API.md](docs/07-MODULOS-Y-API.md) — Catálogo detallado de módulos NestJS, endpoints, payloads, validaciones y mapeo a vistas de `apps/web`
 - [08-CASOS-DE-USO-E-HISTORIAS-USUARIO.md](docs/08-CASOS-DE-USO-E-HISTORIAS-USUARIO.md) — Casos de uso, historias de usuario (`HU-01`..`HU-21`) y trazabilidad hasta rutas UI
-
-- **Públicos (`@Public()`, `4` rutas):** `GET /api/health` · `POST /api/auth/login` · `POST /api/auth/register` (solo `PostulanteAdoptante`, `>= 21` años) · `GET /api/contratos/verificar/:hashQr` (sin PII, `RNF-02`)
-- **Auth, Usuarios y Dashboard:** `GET /api/auth/me` · `GET/POST /api/usuarios` · `PATCH /api/usuarios/:id/estado` · `GET /api/dashboard/kpis`
-- **Catálogos (`CatalogosModule`):** `GET/POST/PATCH /api/veterinarias` · `GET/POST/PATCH /api/protocolos-sanitarios`
-- **Rescates y Animales:** `POST/GET /api/rescates` · `PATCH /api/rescates/:id/estado` · `GET /api/animales` · `GET /api/animales/:id` · `PUT /api/animales/:id/ficha` · `POST /api/animales/:id/evaluacion-conductual` · `POST /api/animales/:id/transicion`
-- **Hogares Temporales y Relevos:** `GET/POST /api/hogares` · `PATCH /api/hogares/:id/capacidad` · `GET /api/hogares/elegibles/:animalId` · `GET/POST /api/asignaciones-hogar` · `GET/POST /api/asignaciones-hogar/:id/bitacora` · `POST /api/asignaciones-hogar/:id/{finalizar,relevo}` · `GET /api/relevos` · `POST /api/relevos/:id/reasignar`
-- **Sanitario:** `GET /api/animales/:id/protocolo-sanitario` · `POST /api/animales/:id/{vacunas,esterilizacion,alta-medica}` · `POST /api/animales/:id/alta-medica/revocar`
-- **Adopciones y Contratos:** `POST/GET /api/solicitudes-adopcion` · `POST /api/solicitudes-adopcion/:id/{retirar,cuestionario,visita-domiciliaria,aprobar,contrato}` · `GET /api/contratos` · `GET /api/contratos/:id/pdf` (PDF `1.4` real con hash SHA-256 + URL QR pública, sin PII)
-- **Seguimiento y Alertas:** `GET /api/seguimiento/contratos/:contratoId` · `POST /api/seguimiento/hitos/:hitoId/reporte` · `POST /api/seguimiento/hitos/verificar-atrasos` · `GET/POST /api/seguimiento/alertas` · `PATCH /api/seguimiento/alertas/:id/resolver` · `POST /api/seguimiento/verificar-esterilizaciones` · `GET/POST /api/seguimiento/revocatorias` · `POST /api/seguimiento/revocatorias/:id/ejecutar`
 
 ```text
 SGRH-SCZ/
@@ -129,65 +129,69 @@ SGRH-SCZ/
 
 ---
 
-## Puesta en Marcha Local
+## Puesta en Marcha Local (Guía Rápida para Evaluación)
 
-### Opción rápida (todo en un solo comando)
+> **Nota para evaluación:** Con **Docker Desktop iniciado** y `pnpm@10.33.0` (`corepack enable` si no lo tienes instalado), los pasos siguientes levantan el sistema completo desde un clon limpio en menos de 3 minutos.
 
-Con Docker Desktop abierto y tu `.env` creado desde `.env.example`:
+### 1. Clonar, configurar `.env` e instalar dependencias
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/DiegoValverde0/SGRH-SCZ.git
+cd SGRH-SCZ
+Copy-Item .env.example .env
+pnpm install
+```
+
+**macOS / Linux (Bash):**
+```bash
+git clone https://github.com/DiegoValverde0/SGRH-SCZ.git
+cd SGRH-SCZ
+cp .env.example .env
+pnpm install
+```
+
+### 2. Inicializar PostgreSQL, migraciones y datos semilla (primera vez)
+
+```powershell
+pnpm db:up             # Levanta PostgreSQL 15 en Docker (puerto 5434)
+pnpm db:migrate        # Aplica migraciones y triggers en sgrh_scz
+pnpm db:test:migrate   # Aplica migraciones y triggers en sgrh_scz_test
+pnpm db:seed           # Pobla las 25 tablas reales (100 % idempotente)
+```
+
+### 3. Arrancar todo con un solo comando
 
 ```powershell
 pnpm dev
 ```
 
-Esto ejecuta [`scripts/dev.mjs`](scripts/dev.mjs): levanta PostgreSQL en Docker (`docker compose up -d --wait`), compila `@sgrh/domain` y `@sgrh/api`, e inicia simultáneamente la API (`http://localhost:3001/api`) y el frontend (`http://localhost:3000`) con `Ctrl+C` limpio. *(Si la base de datos es nueva, ejecuta antes una única vez `pnpm db:migrate`, `pnpm db:test:migrate` y `pnpm db:seed`.)*
+Esto ejecuta [`scripts/dev.mjs`](scripts/dev.mjs): verifica PostgreSQL en Docker, compila `@sgrh/domain` y `@sgrh/api`, e inicia simultáneamente la API (`http://localhost:3001/api`) y el frontend (`http://localhost:3000`). Presiona `Ctrl+C` para detener ambos servicios limpiamente.
 
-### Paso a paso (terminales separadas)
+> Si en la primera ejecución `next dev` se detiene mostrando un recordatorio de seguridad de Next.js `16.4.3`, vuelve a ejecutar `pnpm dev` para continuar.
 
-1. **Configurar variables de entorno** copiando `.env.example` a `.env` (no versionar `.env`):
+### 4. URLs y pruebas rápidas sugeridas para el docente
 
-   ```powershell
-   Copy-Item .env.example .env
-   ```
+- **Interfaz Web:** http://localhost:3000 (redirige a `/login`, donde hay botones rápidos para elegir cualquiera de los 6 roles; la contraseña local es `SEED_DEFAULT_PASSWORD` definida en `.env`).
+- **Healthcheck API:** http://localhost:3001/api/health (`{"status":"ok","database":"up",...}`).
+- **Verificación pública QR (sin sesión, `RNF-02`):** http://localhost:3000/verificar/30402b46fab29a52976dc8af927b89f45a2e619999bcc8d0eaff8ba69f23aeaa (`CTR-2026-0001`, cero datos personales expuestos).
+- **Caso candado sanitario (`RN-01`):** ingresa como `veterinario@sgrh-scz.org`, abre **`SCZ-2026-0001` (Toby)** en `/animales` e intenta emitir alta médica sin esterilización.
+- **Revocatoria persistente (`H-WEB-06`):** ingresa como `admin@sgrh-scz.org` y visita `/seguimiento` para ver `EXP-2026-0001` (`Abierto`) y probar `OBS-03` sobre `CTR-2026-0004` (`FinalizadoExitoso`).
+- **Suite automatizada (`9/9` suites, `44/44` tests):**
 
-2. **Levantar PostgreSQL 15 en Docker** (`sgrh_scz` y `sgrh_scz_test`):
+```powershell
+pnpm typecheck   # Verifica TypeScript en @sgrh/domain, @sgrh/api y @sgrh/web
+pnpm test        # Ejecuta Jest 30 contra PostgreSQL sgrh_scz_test
+pnpm web:build   # Compila el build de producción de Next.js
+```
 
-   ```powershell
-   pnpm db:up
-   ```
+### Alternativa: terminales separadas
 
-3. **Ejecutar migraciones en la base principal y en la base de pruebas**:
-
-   ```powershell
-   pnpm db:migrate
-   pnpm db:test:migrate
-   ```
-
-4. **Poblar datos semilla idempotentes en las 25 tablas reales** (18 usuarios, 20 reportes, 18 animales, 6 hogares, 6 postulantes, 15 solicitudes, 4 contratos con QR determinista, 12 hitos, 4 alertas y 1 revocatoria; detalle completo abajo):
-
-   ```powershell
-   pnpm db:seed
-   ```
-
-5. **Iniciar la API NestJS en modo desarrollo** (`GET http://localhost:3001/api/health`, `x-powered-by` deshabilitado; `pnpm api:dev` ya compila `@sgrh/domain` antes de ejecutar `tsc -p tsconfig.build.json && node --watch dist/main.js`, cerrando `DEF-08` y `DEF-09`):
-
-   ```powershell
-   pnpm api:dev
-   ```
-
-6. **Iniciar la interfaz web Next.js en modo desarrollo** (`http://localhost:3000`, en otra terminal):
-
-   ```powershell
-   pnpm web:dev
-   ```
-
-7. **Verificar tipos, compilaciones (API + Web) y suite automatizada**:
-
-   ```powershell
-   pnpm typecheck
-   pnpm api:build
-   pnpm web:build
-   pnpm test
-   ```
+```powershell
+pnpm db:up      # 1. PostgreSQL en Docker (:5434)
+pnpm api:dev    # 2. API NestJS (:3001/api — compila @sgrh/domain y usa node --watch dist/main.js)
+pnpm web:dev    # 3. Frontend Next.js (:3000)
+```
 
 ---
 
