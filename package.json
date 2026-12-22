@@ -1,0 +1,53 @@
+{
+  "name": "sgrh-scz",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @sgrh/api run db:generate",
+    "db:migrate": "pnpm --filter @sgrh/api run db:migrate",
+    "db:seed": "pnpm --filter @sgrh/api run db:seed",
+    "db:test:migrate": "node -e \"const {execSync}=require('child_process'); execSync('pnpm --filter @sgrh/api run db:migrate',{stdio:'inherit',env:{...process.env,DATABASE_URL:process.env.TEST_DATABASE_URL||'postgresql://sgrh_user:sgrh_dev_pass@localhost:5434/sgrh_scz_test'}});\"",
+    "api:dev": "pnpm --filter @sgrh/domain run build && pnpm --filter @sgrh/api run start:dev",
+    "api:build": "pnpm --filter @sgrh/domain run build && pnpm --filter @sgrh/api run build",
+    "web:dev": "pnpm --filter @sgrh/web run dev",
+    "web:build": "pnpm --filter @sgrh/web run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "jest --runInBand",
+    "test:watch": "jest --runInBand --watch"
+  },
+  "devDependencies": {
+    "@jest/globals": "30.3.0",
+    "@types/node": "24.12.2",
+    "@types/pg": "8.23.1",
+    "dotenv": "16.6.1",
+    "drizzle-orm": "0.45.4",
+    "jest": "30.3.0",
+    "pg": "8.23.1",
+    "ts-jest": "29.4.9",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@alloc/quick-lru": "5.2.0",
+      "@emnapi/core": "1.11.1",
+      "@emnapi/wasi-threads": "1.2.2",
+      "baseline-browser-mapping": "2.11.34",
+      "brace-expansion@>=1.0.0 <2.0.0": "1.1.13",
+      "brace-expansion@>=2.0.0 <3.0.0": "2.0.3",
+      "caniuse-lite": "1.0.30001810",
+      "enhanced-resolve": "5.26.0",
+      "get-tsconfig": "4.13.7",
+      "js-yaml@>=3.0.0 <4.0.0": "3.14.2",
+      "postcss": "8.5.32",
+      "tslib": "2.8.1"
+    },
+    "onlyBuiltDependencies": [
+      "bcrypt",
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,3354 @@
+{
+  "id": "03f88940-6e82-4e6a-83ec-7dfa11a01ab1",
+  "prevId": "427db062-c8c0-4b74-87a8-0956aece895c",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.alerta_riesgo_bienestar": {
+      "name": "alerta_riesgo_bienestar",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contrato_id": {
+          "name": "contrato_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reporte_visita_id": {
+          "name": "reporte_visita_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_generacion": {
+          "name": "fecha_generacion",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "origen_alerta": {
+          "name": "origen_alerta",
+          "type": "origen_alerta_bienestar",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "severidad": {
+          "name": "severidad",
+          "type": "severidad_alerta",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descripcion_riesgo": {
+          "name": "descripcion_riesgo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_alerta": {
+          "name": "estado_alerta",
+          "type": "estado_alerta_bienestar",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Abierta'"
+        },
+        "resolucion_tomada": {
+          "name": "resolucion_tomada",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_alerta_riesgo_estado_severidad": {
+          "name": "idx_alerta_riesgo_estado_severidad",
+          "columns": [
+            {
+              "expression": "estado_alerta",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "severidad",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "alerta_riesgo_bienestar_contrato_id_contrato_adopcion_responsable_id_fk": {
+          "name": "alerta_riesgo_bienestar_contrato_id_contrato_adopcion_responsable_id_fk",
+          "tableFrom": "alerta_riesgo_bienestar",
+          "columnsFrom": [
+            "contrato_id"
+          ],
+          "tableTo": "contrato_adopcion_responsable",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "alerta_riesgo_bienestar_reporte_visita_id_reporte_visita_post_adopcion_id_fk": {
+          "name": "alerta_riesgo_bienestar_reporte_visita_id_reporte_visita_post_adopcion_id_fk",
+          "tableFrom": "alerta_riesgo_bienestar",
+          "columnsFrom": [
+            "reporte_visita_id"
+          ],
+          "tableTo": "reporte_visita_post_adopcion",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.alta_medica_adopcion": {
+      "name": "alta_medica_adopcion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "veterinario_usuario_id": {
+          "name": "veterinario_usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_emision": {
+          "name": "fecha_emision",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "codigo_certificado_sanitario": {
+          "name": "codigo_certificado_sanitario",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vigente": {
+          "name": "vigente",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "observaciones_finales": {
+          "name": "observaciones_finales",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "alta_medica_adopcion_animal_id_animal_rescatado_id_fk": {
+          "name": "alta_medica_adopcion_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "alta_medica_adopcion",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "alta_medica_adopcion_veterinario_usuario_id_usuario_id_fk": {
+          "name": "alta_medica_adopcion_veterinario_usuario_id_usuario_id_fk",
+          "tableFrom": "alta_medica_adopcion",
+          "columnsFrom": [
+            "veterinario_usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "alta_medica_adopcion_animal_id_unique": {
+          "name": "alta_medica_adopcion_animal_id_unique",
+          "columns": [
+            "animal_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "alta_medica_adopcion_codigo_certificado_sanitario_unique": {
+          "name": "alta_medica_adopcion_codigo_certificado_sanitario_unique",
+          "columns": [
+            "codigo_certificado_sanitario"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.animal_rescatado": {
+      "name": "animal_rescatado",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "codigo_unico_animal": {
+          "name": "codigo_unico_animal",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nombre_temporal": {
+          "name": "nombre_temporal",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "especie": {
+          "name": "especie",
+          "type": "especie_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "raza_mestizaje": {
+          "name": "raza_mestizaje",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sexo": {
+          "name": "sexo",
+          "type": "sexo_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edad_estimada_meses": {
+          "name": "edad_estimada_meses",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tamano": {
+          "name": "tamano",
+          "type": "tamano_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_actual": {
+          "name": "estado_actual",
+          "type": "estado_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Reportado'"
+        },
+        "fecha_ingreso": {
+          "name": "fecha_ingreso",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "reporte_rescate_id": {
+          "name": "reporte_rescate_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "eliminado_en": {
+          "name": "eliminado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_animal_rescatado_estado_actual": {
+          "name": "idx_animal_rescatado_estado_actual",
+          "columns": [
+            {
+              "expression": "estado_actual",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "idx_animal_rescatado_especie_estado": {
+          "name": "idx_animal_rescatado_especie_estado",
+          "columns": [
+            {
+              "expression": "especie",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "estado_actual",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "animal_rescatado_reporte_rescate_id_reporte_rescate_id_fk": {
+          "name": "animal_rescatado_reporte_rescate_id_reporte_rescate_id_fk",
+          "tableFrom": "animal_rescatado",
+          "columnsFrom": [
+            "reporte_rescate_id"
+          ],
+          "tableTo": "reporte_rescate",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "animal_rescatado_codigo_unico_animal_unique": {
+          "name": "animal_rescatado_codigo_unico_animal_unique",
+          "columns": [
+            "codigo_unico_animal"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.aplicacion_vacuna_tratamiento": {
+      "name": "aplicacion_vacuna_tratamiento",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "protocolo_id": {
+          "name": "protocolo_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "veterinaria_id": {
+          "name": "veterinaria_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "veterinario_usuario_id": {
+          "name": "veterinario_usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_aplicacion": {
+          "name": "fecha_aplicacion",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_proxima_dosis": {
+          "name": "fecha_proxima_dosis",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lote_producto": {
+          "name": "lote_producto",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "eliminado_en": {
+          "name": "eliminado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_aplicacion_sanitaria_animal_protocolo": {
+          "name": "idx_aplicacion_sanitaria_animal_protocolo",
+          "columns": [
+            {
+              "expression": "animal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "protocolo_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "aplicacion_vacuna_tratamiento_animal_id_animal_rescatado_id_fk": {
+          "name": "aplicacion_vacuna_tratamiento_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "aplicacion_vacuna_tratamiento",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "aplicacion_vacuna_tratamiento_protocolo_id_protocolo_sanitario_especie_id_fk": {
+          "name": "aplicacion_vacuna_tratamiento_protocolo_id_protocolo_sanitario_especie_id_fk",
+          "tableFrom": "aplicacion_vacuna_tratamiento",
+          "columnsFrom": [
+            "protocolo_id"
+          ],
+          "tableTo": "protocolo_sanitario_especie",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "aplicacion_vacuna_tratamiento_veterinaria_id_veterinaria_aliada_id_fk": {
+          "name": "aplicacion_vacuna_tratamiento_veterinaria_id_veterinaria_aliada_id_fk",
+          "tableFrom": "aplicacion_vacuna_tratamiento",
+          "columnsFrom": [
+            "veterinaria_id"
+          ],
+          "tableTo": "veterinaria_aliada",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "aplicacion_vacuna_tratamiento_veterinario_usuario_id_usuario_id_fk": {
+          "name": "aplicacion_vacuna_tratamiento_veterinario_usuario_id_usuario_id_fk",
+          "tableFrom": "aplicacion_vacuna_tratamiento",
+          "columnsFrom": [
+            "veterinario_usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.asignacion_hogar_temporal": {
+      "name": "asignacion_hogar_temporal",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "voluntario_hogar_id": {
+          "name": "voluntario_hogar_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_inicio": {
+          "name": "fecha_inicio",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fecha_fin_estimada": {
+          "name": "fecha_fin_estimada",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_fin_real": {
+          "name": "fecha_fin_real",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_asignacion": {
+          "name": "estado_asignacion",
+          "type": "estado_asignacion_hogar",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Activa'"
+        },
+        "notas_entrega": {
+          "name": "notas_entrega",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_asignacion_hogar_voluntario_estado": {
+          "name": "idx_asignacion_hogar_voluntario_estado",
+          "columns": [
+            {
+              "expression": "voluntario_hogar_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "estado_asignacion",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "asignacion_hogar_temporal_animal_id_animal_rescatado_id_fk": {
+          "name": "asignacion_hogar_temporal_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "asignacion_hogar_temporal",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "asignacion_hogar_temporal_voluntario_hogar_id_voluntario_hogar_paso_id_fk": {
+          "name": "asignacion_hogar_temporal_voluntario_hogar_id_voluntario_hogar_paso_id_fk",
+          "tableFrom": "asignacion_hogar_temporal",
+          "columnsFrom": [
+            "voluntario_hogar_id"
+          ],
+          "tableTo": "voluntario_hogar_paso",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.bitacora_cuidado_hogar": {
+      "name": "bitacora_cuidado_hogar",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "asignacion_id": {
+          "name": "asignacion_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_registro": {
+          "name": "fecha_registro",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "estado_animo": {
+          "name": "estado_animo",
+          "type": "estado_animo_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "apetito": {
+          "name": "apetito",
+          "type": "nivel_apetito",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observacion_diaria": {
+          "name": "observacion_diaria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidencia_foto_url": {
+          "name": "evidencia_foto_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_bitacora_cuidado_asignacion_fecha": {
+          "name": "idx_bitacora_cuidado_asignacion_fecha",
+          "columns": [
+            {
+              "expression": "asignacion_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fecha_registro",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "bitacora_cuidado_hogar_asignacion_id_asignacion_hogar_temporal_id_fk": {
+          "name": "bitacora_cuidado_hogar_asignacion_id_asignacion_hogar_temporal_id_fk",
+          "tableFrom": "bitacora_cuidado_hogar",
+          "columnsFrom": [
+            "asignacion_id"
+          ],
+          "tableTo": "asignacion_hogar_temporal",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.calendario_seguimiento": {
+      "name": "calendario_seguimiento",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contrato_id": {
+          "name": "contrato_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero_hito": {
+          "name": "numero_hito",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_verificacion": {
+          "name": "tipo_verificacion",
+          "type": "tipo_verificacion_seguimiento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_programada": {
+          "name": "fecha_programada",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_limite_tolerancia": {
+          "name": "fecha_limite_tolerancia",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_hito": {
+          "name": "estado_hito",
+          "type": "estado_hito_seguimiento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Pendiente'"
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_calendario_seguimiento_estado_limite": {
+          "name": "idx_calendario_seguimiento_estado_limite",
+          "columns": [
+            {
+              "expression": "estado_hito",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fecha_limite_tolerancia",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "calendario_seguimiento_contrato_id_contrato_adopcion_responsable_id_fk": {
+          "name": "calendario_seguimiento_contrato_id_contrato_adopcion_responsable_id_fk",
+          "tableFrom": "calendario_seguimiento",
+          "columnsFrom": [
+            "contrato_id"
+          ],
+          "tableTo": "contrato_adopcion_responsable",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_calendario_contrato_hito": {
+          "name": "uq_calendario_contrato_hito",
+          "columns": [
+            "contrato_id",
+            "numero_hito"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.capacidad_hogar": {
+      "name": "capacidad_hogar",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "voluntario_hogar_id": {
+          "name": "voluntario_hogar_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "capacidad_maxima_total": {
+          "name": "capacidad_maxima_total",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cupos_ocupados_actuales": {
+          "name": "cupos_ocupados_actuales",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "acepta_perros": {
+          "name": "acepta_perros",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "acepta_gatos": {
+          "name": "acepta_gatos",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "acepta_cuarentena": {
+          "name": "acepta_cuarentena",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "acepta_cachorros": {
+          "name": "acepta_cachorros",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_capacidad_hogar_filtros": {
+          "name": "idx_capacidad_hogar_filtros",
+          "columns": [
+            {
+              "expression": "acepta_perros",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "acepta_gatos",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "acepta_cuarentena",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "capacidad_hogar_voluntario_hogar_id_voluntario_hogar_paso_id_fk": {
+          "name": "capacidad_hogar_voluntario_hogar_id_voluntario_hogar_paso_id_fk",
+          "tableFrom": "capacidad_hogar",
+          "columnsFrom": [
+            "voluntario_hogar_id"
+          ],
+          "tableTo": "voluntario_hogar_paso",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "capacidad_hogar_voluntario_hogar_id_unique": {
+          "name": "capacidad_hogar_voluntario_hogar_id_unique",
+          "columns": [
+            "voluntario_hogar_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.contrato_adopcion_responsable": {
+      "name": "contrato_adopcion_responsable",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "solicitud_id": {
+          "name": "solicitud_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numero_contrato": {
+          "name": "numero_contrato",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hash_verificacion_qr": {
+          "name": "hash_verificacion_qr",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_firma": {
+          "name": "fecha_firma",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_entrega_animal": {
+          "name": "fecha_entrega_animal",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "clausulas_especiales": {
+          "name": "clausulas_especiales",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "documento_pdf_url": {
+          "name": "documento_pdf_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_contrato": {
+          "name": "estado_contrato",
+          "type": "estado_contrato_adopcion",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Vigente'"
+        },
+        "eliminado_en": {
+          "name": "eliminado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "contrato_adopcion_responsable_solicitud_id_solicitud_adopcion_id_fk": {
+          "name": "contrato_adopcion_responsable_solicitud_id_solicitud_adopcion_id_fk",
+          "tableFrom": "contrato_adopcion_responsable",
+          "columnsFrom": [
+            "solicitud_id"
+          ],
+          "tableTo": "solicitud_adopcion",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "contrato_adopcion_responsable_solicitud_id_unique": {
+          "name": "contrato_adopcion_responsable_solicitud_id_unique",
+          "columns": [
+            "solicitud_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "contrato_adopcion_responsable_numero_contrato_unique": {
+          "name": "contrato_adopcion_responsable_numero_contrato_unique",
+          "columns": [
+            "numero_contrato"
+          ],
+          "nullsNotDistinct": false
+        },
+        "contrato_adopcion_responsable_hash_verificacion_qr_unique": {
+          "name": "contrato_adopcion_responsable_hash_verificacion_qr_unique",
+          "columns": [
+            "hash_verificacion_qr"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cuestionario_evaluacion": {
+      "name": "cuestionario_evaluacion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "solicitud_id": {
+          "name": "solicitud_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_vivienda": {
+          "name": "tipo_vivienda",
+          "type": "tipo_vivienda",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "es_vivienda_propia": {
+          "name": "es_vivienda_propia",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "autorizacion_arrendador": {
+          "name": "autorizacion_arrendador",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tiene_cerramiento": {
+          "name": "tiene_cerramiento",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hay_ninos_menores": {
+          "name": "hay_ninos_menores",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "otras_mascotas_detalle": {
+          "name": "otras_mascotas_detalle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "horas_solo_al_dia": {
+          "name": "horas_solo_al_dia",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presupuesto_mensual_estimado": {
+          "name": "presupuesto_mensual_estimado",
+          "type": "numeric(10, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "puntaje_calculado": {
+          "name": "puntaje_calculado",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "cuestionario_evaluacion_solicitud_id_solicitud_adopcion_id_fk": {
+          "name": "cuestionario_evaluacion_solicitud_id_solicitud_adopcion_id_fk",
+          "tableFrom": "cuestionario_evaluacion",
+          "columnsFrom": [
+            "solicitud_id"
+          ],
+          "tableTo": "solicitud_adopcion",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "cuestionario_evaluacion_solicitud_id_unique": {
+          "name": "cuestionario_evaluacion_solicitud_id_unique",
+          "columns": [
+            "solicitud_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.evaluacion_conductual": {
+      "name": "evaluacion_conductual",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_evaluacion": {
+          "name": "fecha_evaluacion",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "nivel_energia": {
+          "name": "nivel_energia",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "apto_con_perros": {
+          "name": "apto_con_perros",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "apto_con_gatos": {
+          "name": "apto_con_gatos",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "apto_con_ninos": {
+          "name": "apto_con_ninos",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "requiere_patio_cerrado": {
+          "name": "requiere_patio_cerrado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observaciones_conducta": {
+          "name": "observaciones_conducta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evaluador_id": {
+          "name": "evaluador_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_evaluacion_conductual_animal_fecha": {
+          "name": "idx_evaluacion_conductual_animal_fecha",
+          "columns": [
+            {
+              "expression": "animal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fecha_evaluacion",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "evaluacion_conductual_animal_id_animal_rescatado_id_fk": {
+          "name": "evaluacion_conductual_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "evaluacion_conductual",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "evaluacion_conductual_evaluador_id_usuario_id_fk": {
+          "name": "evaluacion_conductual_evaluador_id_usuario_id_fk",
+          "tableFrom": "evaluacion_conductual",
+          "columnsFrom": [
+            "evaluador_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.expediente_revocatoria_rescate": {
+      "name": "expediente_revocatoria_rescate",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "contrato_id": {
+          "name": "contrato_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alerta_origen_id": {
+          "name": "alerta_origen_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "codigo_expediente": {
+          "name": "codigo_expediente",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_apertura": {
+          "name": "fecha_apertura",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "causal_revocatoria": {
+          "name": "causal_revocatoria",
+          "type": "causal_revocatoria",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_ejecucion_recuperacion": {
+          "name": "fecha_ejecucion_recuperacion",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_expediente": {
+          "name": "estado_expediente",
+          "type": "estado_expediente_revocatoria",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Abierto'"
+        },
+        "acta_recuperacion_url": {
+          "name": "acta_recuperacion_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "expediente_revocatoria_rescate_contrato_id_contrato_adopcion_responsable_id_fk": {
+          "name": "expediente_revocatoria_rescate_contrato_id_contrato_adopcion_responsable_id_fk",
+          "tableFrom": "expediente_revocatoria_rescate",
+          "columnsFrom": [
+            "contrato_id"
+          ],
+          "tableTo": "contrato_adopcion_responsable",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "expediente_revocatoria_rescate_alerta_origen_id_alerta_riesgo_bienestar_id_fk": {
+          "name": "expediente_revocatoria_rescate_alerta_origen_id_alerta_riesgo_bienestar_id_fk",
+          "tableFrom": "expediente_revocatoria_rescate",
+          "columnsFrom": [
+            "alerta_origen_id"
+          ],
+          "tableTo": "alerta_riesgo_bienestar",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "expediente_revocatoria_rescate_codigo_expediente_unique": {
+          "name": "expediente_revocatoria_rescate_codigo_expediente_unique",
+          "columns": [
+            "codigo_expediente"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ficha_identificacion": {
+      "name": "ficha_identificacion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "color_pelaje": {
+          "name": "color_pelaje",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "senas_particulares": {
+          "name": "senas_particulares",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "peso_ingreso_kg": {
+          "name": "peso_ingreso_kg",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numero_microchip": {
+          "name": "numero_microchip",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "foto_principal_url": {
+          "name": "foto_principal_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observaciones_fisicas": {
+          "name": "observaciones_fisicas",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ficha_identificacion_animal_id_animal_rescatado_id_fk": {
+          "name": "ficha_identificacion_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "ficha_identificacion",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ficha_identificacion_animal_id_unique": {
+          "name": "ficha_identificacion_animal_id_unique",
+          "columns": [
+            "animal_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "ficha_identificacion_numero_microchip_unique": {
+          "name": "ficha_identificacion_numero_microchip_unique",
+          "columns": [
+            "numero_microchip"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.historial_estado_animal": {
+      "name": "historial_estado_animal",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_anterior": {
+          "name": "estado_anterior",
+          "type": "estado_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_nuevo": {
+          "name": "estado_nuevo",
+          "type": "estado_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_cambio": {
+          "name": "fecha_cambio",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "motivo_cambio": {
+          "name": "motivo_cambio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "usuario_responsable_id": {
+          "name": "usuario_responsable_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "idx_historial_estado_animal_fecha": {
+          "name": "idx_historial_estado_animal_fecha",
+          "columns": [
+            {
+              "expression": "animal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fecha_cambio",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "historial_estado_animal_animal_id_animal_rescatado_id_fk": {
+          "name": "historial_estado_animal_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "historial_estado_animal",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "historial_estado_animal_usuario_responsable_id_usuario_id_fk": {
+          "name": "historial_estado_animal_usuario_responsable_id_usuario_id_fk",
+          "tableFrom": "historial_estado_animal",
+          "columnsFrom": [
+            "usuario_responsable_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.postulante_adoptante": {
+      "name": "postulante_adoptante",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ci_documento": {
+          "name": "ci_documento",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_nacimiento": {
+          "name": "fecha_nacimiento",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ocupacion": {
+          "name": "ocupacion",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "direccion_domicilio": {
+          "name": "direccion_domicilio",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zona_ciudad": {
+          "name": "zona_ciudad",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefono_contacto": {
+          "name": "telefono_contacto",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_postulante": {
+          "name": "estado_postulante",
+          "type": "estado_postulante",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Activo'"
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "postulante_adoptante_usuario_id_usuario_id_fk": {
+          "name": "postulante_adoptante_usuario_id_usuario_id_fk",
+          "tableFrom": "postulante_adoptante",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "postulante_adoptante_usuario_id_unique": {
+          "name": "postulante_adoptante_usuario_id_unique",
+          "columns": [
+            "usuario_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "postulante_adoptante_ci_documento_unique": {
+          "name": "postulante_adoptante_ci_documento_unique",
+          "columns": [
+            "ci_documento"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.protocolo_sanitario_especie": {
+      "name": "protocolo_sanitario_especie",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "especie": {
+          "name": "especie",
+          "type": "especie_animal",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nombre_requisito": {
+          "name": "nombre_requisito",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_requisito": {
+          "name": "tipo_requisito",
+          "type": "tipo_requisito_sanitario",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "edad_minima_meses": {
+          "name": "edad_minima_meses",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "es_obligatorio_adopcion": {
+          "name": "es_obligatorio_adopcion",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "orden_secuencia": {
+          "name": "orden_secuencia",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_protocolo_especie_nombre": {
+          "name": "uq_protocolo_especie_nombre",
+          "columns": [
+            "especie",
+            "nombre_requisito"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.registro_esterilizacion": {
+      "name": "registro_esterilizacion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "veterinaria_id": {
+          "name": "veterinaria_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "veterinario_usuario_id": {
+          "name": "veterinario_usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_cirugia": {
+          "name": "fecha_cirugia",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_procedimiento": {
+          "name": "estado_procedimiento",
+          "type": "estado_procedimiento_esterilizacion",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "motivo_exencion_temporal": {
+          "name": "motivo_exencion_temporal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_compromiso_diferido": {
+          "name": "fecha_compromiso_diferido",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "registro_esterilizacion_animal_id_animal_rescatado_id_fk": {
+          "name": "registro_esterilizacion_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "registro_esterilizacion",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "registro_esterilizacion_veterinaria_id_veterinaria_aliada_id_fk": {
+          "name": "registro_esterilizacion_veterinaria_id_veterinaria_aliada_id_fk",
+          "tableFrom": "registro_esterilizacion",
+          "columnsFrom": [
+            "veterinaria_id"
+          ],
+          "tableTo": "veterinaria_aliada",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "registro_esterilizacion_veterinario_usuario_id_usuario_id_fk": {
+          "name": "registro_esterilizacion_veterinario_usuario_id_usuario_id_fk",
+          "tableFrom": "registro_esterilizacion",
+          "columnsFrom": [
+            "veterinario_usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "registro_esterilizacion_animal_id_unique": {
+          "name": "registro_esterilizacion_animal_id_unique",
+          "columns": [
+            "animal_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.reporte_rescate": {
+      "name": "reporte_rescate",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "codigo_reporte": {
+          "name": "codigo_reporte",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_hora_reporte": {
+          "name": "fecha_hora_reporte",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "zona_ubicacion": {
+          "name": "zona_ubicacion",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "latitud": {
+          "name": "latitud",
+          "type": "numeric(9, 6)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "longitud": {
+          "name": "longitud",
+          "type": "numeric(9, 6)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "descripcion_situacion": {
+          "name": "descripcion_situacion",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "urgencia": {
+          "name": "urgencia",
+          "type": "urgencia_rescate",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_reporte": {
+          "name": "estado_reporte",
+          "type": "estado_reporte_rescate",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Pendiente'"
+        },
+        "foto_inicial_url": {
+          "name": "foto_inicial_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "registrado_por_id": {
+          "name": "registrado_por_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "reporte_rescate_registrado_por_id_usuario_id_fk": {
+          "name": "reporte_rescate_registrado_por_id_usuario_id_fk",
+          "tableFrom": "reporte_rescate",
+          "columnsFrom": [
+            "registrado_por_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "reporte_rescate_codigo_reporte_unique": {
+          "name": "reporte_rescate_codigo_reporte_unique",
+          "columns": [
+            "codigo_reporte"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.reporte_visita_post_adopcion": {
+      "name": "reporte_visita_post_adopcion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "calendario_seguimiento_id": {
+          "name": "calendario_seguimiento_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evaluador_usuario_id": {
+          "name": "evaluador_usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_ejecucion": {
+          "name": "fecha_ejecucion",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "condicion_fisica": {
+          "name": "condicion_fisica",
+          "type": "condicion_fisica_post_adopcion",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_entorno": {
+          "name": "estado_entorno",
+          "type": "estado_entorno_post_adopcion",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "carnet_vacunas_al_dia": {
+          "name": "carnet_vacunas_al_dia",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "calificacion_general": {
+          "name": "calificacion_general",
+          "type": "calificacion_general_visita",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidencia_url": {
+          "name": "evidencia_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "reporte_visita_post_adopcion_calendario_seguimiento_id_calendario_seguimiento_id_fk": {
+          "name": "reporte_visita_post_adopcion_calendario_seguimiento_id_calendario_seguimiento_id_fk",
+          "tableFrom": "reporte_visita_post_adopcion",
+          "columnsFrom": [
+            "calendario_seguimiento_id"
+          ],
+          "tableTo": "calendario_seguimiento",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "reporte_visita_post_adopcion_evaluador_usuario_id_usuario_id_fk": {
+          "name": "reporte_visita_post_adopcion_evaluador_usuario_id_usuario_id_fk",
+          "tableFrom": "reporte_visita_post_adopcion",
+          "columnsFrom": [
+            "evaluador_usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "reporte_visita_post_adopcion_calendario_seguimiento_id_unique": {
+          "name": "reporte_visita_post_adopcion_calendario_seguimiento_id_unique",
+          "columns": [
+            "calendario_seguimiento_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.solicitud_adopcion": {
+      "name": "solicitud_adopcion",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "codigo_solicitud": {
+          "name": "codigo_solicitud",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "animal_id": {
+          "name": "animal_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "postulante_id": {
+          "name": "postulante_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evaluador_usuario_id": {
+          "name": "evaluador_usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_postulacion": {
+          "name": "fecha_postulacion",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "puntaje_idoneidad": {
+          "name": "puntaje_idoneidad",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado_solicitud": {
+          "name": "estado_solicitud",
+          "type": "estado_solicitud_adopcion",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Recibida'"
+        },
+        "motivo_rechazo": {
+          "name": "motivo_rechazo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_solicitud_adopcion_animal_estado": {
+          "name": "idx_solicitud_adopcion_animal_estado",
+          "columns": [
+            {
+              "expression": "animal_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "estado_solicitud",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "solicitud_adopcion_animal_id_animal_rescatado_id_fk": {
+          "name": "solicitud_adopcion_animal_id_animal_rescatado_id_fk",
+          "tableFrom": "solicitud_adopcion",
+          "columnsFrom": [
+            "animal_id"
+          ],
+          "tableTo": "animal_rescatado",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "solicitud_adopcion_postulante_id_postulante_adoptante_id_fk": {
+          "name": "solicitud_adopcion_postulante_id_postulante_adoptante_id_fk",
+          "tableFrom": "solicitud_adopcion",
+          "columnsFrom": [
+            "postulante_id"
+          ],
+          "tableTo": "postulante_adoptante",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "solicitud_adopcion_evaluador_usuario_id_usuario_id_fk": {
+          "name": "solicitud_adopcion_evaluador_usuario_id_usuario_id_fk",
+          "tableFrom": "solicitud_adopcion",
+          "columnsFrom": [
+            "evaluador_usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "solicitud_adopcion_codigo_solicitud_unique": {
+          "name": "solicitud_adopcion_codigo_solicitud_unique",
+          "columns": [
+            "codigo_solicitud"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.solicitud_relevo_hogar": {
+      "name": "solicitud_relevo_hogar",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "asignacion_actual_id": {
+          "name": "asignacion_actual_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_solicitud": {
+          "name": "fecha_solicitud",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fecha_limite_relevo": {
+          "name": "fecha_limite_relevo",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "motivo_relevo": {
+          "name": "motivo_relevo",
+          "type": "motivo_relevo_hogar",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "detalle_motivo": {
+          "name": "detalle_motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_solicitud": {
+          "name": "estado_solicitud",
+          "type": "estado_solicitud_relevo",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Pendiente'"
+        },
+        "nueva_asignacion_id": {
+          "name": "nueva_asignacion_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "solicitud_relevo_hogar_asignacion_actual_id_asignacion_hogar_temporal_id_fk": {
+          "name": "solicitud_relevo_hogar_asignacion_actual_id_asignacion_hogar_temporal_id_fk",
+          "tableFrom": "solicitud_relevo_hogar",
+          "columnsFrom": [
+            "asignacion_actual_id"
+          ],
+          "tableTo": "asignacion_hogar_temporal",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "solicitud_relevo_hogar_nueva_asignacion_id_asignacion_hogar_temporal_id_fk": {
+          "name": "solicitud_relevo_hogar_nueva_asignacion_id_asignacion_hogar_temporal_id_fk",
+          "tableFrom": "solicitud_relevo_hogar",
+          "columnsFrom": [
+            "nueva_asignacion_id"
+          ],
+          "tableTo": "asignacion_hogar_temporal",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.usuario": {
+      "name": "usuario",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nombre_completo": {
+          "name": "nombre_completo",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(180)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rol": {
+          "name": "rol",
+          "type": "rol_usuario",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activo": {
+          "name": "activo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "usuario_email_unique": {
+          "name": "usuario_email_unique",
+          "columns": [
+            "email"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.veterinaria_aliada": {
+      "name": "veterinaria_aliada",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nombre_clinica": {
+          "name": "nombre_clinica",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nit_registro": {
+          "name": "nit_registro",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "direccion": {
+          "name": "direccion",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefono_emergencia": {
+          "name": "telefono_emergencia",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "convenio_activo": {
+          "name": "convenio_activo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "veterinaria_aliada_nit_registro_unique": {
+          "name": "veterinaria_aliada_nit_registro_unique",
+          "columns": [
+            "nit_registro"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.visita_domiciliaria_previa": {
+      "name": "visita_domiciliaria_previa",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "solicitud_id": {
+          "name": "solicitud_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evaluador_usuario_id": {
+          "name": "evaluador_usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_programada": {
+          "name": "fecha_programada",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_realizada": {
+          "name": "fecha_realizada",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resultado_visita": {
+          "name": "resultado_visita",
+          "type": "resultado_visita_domiciliaria",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hallazgos_entorno": {
+          "name": "hallazgos_entorno",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidencia_fotografica_url": {
+          "name": "evidencia_fotografica_url",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "visita_domiciliaria_previa_solicitud_id_solicitud_adopcion_id_fk": {
+          "name": "visita_domiciliaria_previa_solicitud_id_solicitud_adopcion_id_fk",
+          "tableFrom": "visita_domiciliaria_previa",
+          "columnsFrom": [
+            "solicitud_id"
+          ],
+          "tableTo": "solicitud_adopcion",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "visita_domiciliaria_previa_evaluador_usuario_id_usuario_id_fk": {
+          "name": "visita_domiciliaria_previa_evaluador_usuario_id_usuario_id_fk",
+          "tableFrom": "visita_domiciliaria_previa",
+          "columnsFrom": [
+            "evaluador_usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "visita_domiciliaria_previa_solicitud_id_unique": {
+          "name": "visita_domiciliaria_previa_solicitud_id_unique",
+          "columns": [
+            "solicitud_id"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.voluntario_hogar_paso": {
+      "name": "voluntario_hogar_paso",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ci_documento": {
+          "name": "ci_documento",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefono_contacto": {
+          "name": "telefono_contacto",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zona_domicilio": {
+          "name": "zona_domicilio",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_vivienda": {
+          "name": "tipo_vivienda",
+          "type": "tipo_vivienda",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tiene_patio_cerrado": {
+          "name": "tiene_patio_cerrado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_habilitacion": {
+          "name": "estado_habilitacion",
+          "type": "estado_habilitacion_hogar",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'Activo'"
+        },
+        "fecha_alta": {
+          "name": "fecha_alta",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp (3)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_voluntario_hogar_estado": {
+          "name": "idx_voluntario_hogar_estado",
+          "columns": [
+            {
+              "expression": "estado_habilitacion",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "voluntario_hogar_paso_usuario_id_usuario_id_fk": {
+          "name": "voluntario_hogar_paso_usuario_id_usuario_id_fk",
+          "tableFrom": "voluntario_hogar_paso",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "tableTo": "usuario",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "voluntario_hogar_paso_usuario_id_unique": {
+          "name": "voluntario_hogar_paso_usuario_id_unique",
+          "columns": [
+            "usuario_id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "voluntario_hogar_paso_ci_documento_unique": {
+          "name": "voluntario_hogar_paso_ci_documento_unique",
+          "columns": [
+            "ci_documento"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.calificacion_general_visita": {
+      "name": "calificacion_general_visita",
+      "schema": "public",
+      "values": [
+        "Optimo",
+        "Aceptable",
+        "Deficiente",
+        "Critico"
+      ]
+    },
+    "public.causal_revocatoria": {
+      "name": "causal_revocatoria",
+      "schema": "public",
+      "values": [
+        "Maltrato",
+        "Abandono",
+        "IncumplimientoSeguimiento",
+        "IncumplimientoEsterilizacion",
+        "EntregaATerceros",
+        "CondicionesInadecuadas"
+      ]
+    },
+    "public.condicion_fisica_post_adopcion": {
+      "name": "condicion_fisica_post_adopcion",
+      "schema": "public",
+      "values": [
+        "Optima",
+        "Buena",
+        "Regular",
+        "Deficiente",
+        "Critica"
+      ]
+    },
+    "public.especie_animal": {
+      "name": "especie_animal",
+      "schema": "public",
+      "values": [
+        "Perro",
+        "Gato"
+      ]
+    },
+    "public.estado_alerta_bienestar": {
+      "name": "estado_alerta_bienestar",
+      "schema": "public",
+      "values": [
+        "Abierta",
+        "EnInvestigacion",
+        "Resuelta",
+        "EscaladaRevocatoria"
+      ]
+    },
+    "public.estado_animal": {
+      "name": "estado_animal",
+      "schema": "public",
+      "values": [
+        "Reportado",
+        "EnCuarentena",
+        "EnTratamiento",
+        "ListoParaAdopcion",
+        "EnProcesoAdopcion",
+        "Adoptado",
+        "CerradoExitoso"
+      ]
+    },
+    "public.estado_animo_animal": {
+      "name": "estado_animo_animal",
+      "schema": "public",
+      "values": [
+        "Optimo",
+        "Tranquilo",
+        "Ansioso",
+        "Decaido",
+        "Agresivo"
+      ]
+    },
+    "public.estado_asignacion_hogar": {
+      "name": "estado_asignacion_hogar",
+      "schema": "public",
+      "values": [
+        "Activa",
+        "Finalizada",
+        "Relevada",
+        "Cancelada"
+      ]
+    },
+    "public.estado_contrato_adopcion": {
+      "name": "estado_contrato_adopcion",
+      "schema": "public",
+      "values": [
+        "Vigente",
+        "FinalizadoExitoso",
+        "Revocado"
+      ]
+    },
+    "public.estado_entorno_post_adopcion": {
+      "name": "estado_entorno_post_adopcion",
+      "schema": "public",
+      "values": [
+        "Adecuado",
+        "ConObservaciones",
+        "Inadecuado",
+        "Riesgoso"
+      ]
+    },
+    "public.estado_expediente_revocatoria": {
+      "name": "estado_expediente_revocatoria",
+      "schema": "public",
+      "values": [
+        "Abierto",
+        "EnEjecucion",
+        "Ejecutada",
+        "CerradoSinEfecto"
+      ]
+    },
+    "public.estado_habilitacion_hogar": {
+      "name": "estado_habilitacion_hogar",
+      "schema": "public",
+      "values": [
+        "Activo",
+        "Pausado",
+        "Suspendido"
+      ]
+    },
+    "public.estado_hito_seguimiento": {
+      "name": "estado_hito_seguimiento",
+      "schema": "public",
+      "values": [
+        "Pendiente",
+        "Cumplido",
+        "Atrasado",
+        "Incumplido",
+        "Cancelado"
+      ]
+    },
+    "public.estado_postulante": {
+      "name": "estado_postulante",
+      "schema": "public",
+      "values": [
+        "Activo",
+        "Observado",
+        "Suspendido"
+      ]
+    },
+    "public.estado_procedimiento_esterilizacion": {
+      "name": "estado_procedimiento_esterilizacion",
+      "schema": "public",
+      "values": [
+        "Realizada",
+        "ExentoPorEdad",
+        "ExentoPorSalud"
+      ]
+    },
+    "public.estado_reporte_rescate": {
+      "name": "estado_reporte_rescate",
+      "schema": "public",
+      "values": [
+        "Pendiente",
+        "EnAtencion",
+        "Rescatado",
+        "CerradoSinHallazgo",
+        "Cancelado"
+      ]
+    },
+    "public.estado_solicitud_adopcion": {
+      "name": "estado_solicitud_adopcion",
+      "schema": "public",
+      "values": [
+        "Recibida",
+        "EnEvaluacionCuestionario",
+        "VisitaProgramada",
+        "Aprobada",
+        "ContratoFirmado",
+        "Rechazada",
+        "CanceladaPorAdopcion",
+        "Retirada"
+      ]
+    },
+    "public.estado_solicitud_relevo": {
+      "name": "estado_solicitud_relevo",
+      "schema": "public",
+      "values": [
+        "Pendiente",
+        "EnBusqueda",
+        "Reasignado",
+        "Cancelado"
+      ]
+    },
+    "public.motivo_relevo_hogar": {
+      "name": "motivo_relevo_hogar",
+      "schema": "public",
+      "values": [
+        "Viaje",
+        "EmergenciaPersonal",
+        "IncompatibilidadConductual",
+        "FinPlazoAcordado",
+        "CambioSaludAnimal",
+        "Otro"
+      ]
+    },
+    "public.nivel_apetito": {
+      "name": "nivel_apetito",
+      "schema": "public",
+      "values": [
+        "Normal",
+        "Aumentado",
+        "Disminuido",
+        "Nulo"
+      ]
+    },
+    "public.origen_alerta_bienestar": {
+      "name": "origen_alerta_bienestar",
+      "schema": "public",
+      "values": [
+        "AtrasoHito",
+        "CalificacionDeficiente",
+        "DenunciaExterna",
+        "IncumplimientoEsterilizacion"
+      ]
+    },
+    "public.resultado_visita_domiciliaria": {
+      "name": "resultado_visita_domiciliaria",
+      "schema": "public",
+      "values": [
+        "Aprobada",
+        "Condicionada",
+        "Rechazada"
+      ]
+    },
+    "public.rol_usuario": {
+      "name": "rol_usuario",
+      "schema": "public",
+      "values": [
+        "AdministradorRefugio",
+        "CoordinadorRescatesHogares",
+        "MedicoVeterinarioAliado",
+        "EvaluadorAdopciones",
+        "VoluntarioHogarTemporal",
+        "PostulanteAdoptante"
+      ]
+    },
+    "public.severidad_alerta": {
+      "name": "severidad_alerta",
+      "schema": "public",
+      "values": [
+        "Baja",
+        "Media",
+        "Alta",
+        "Critica"
+      ]
+    },
+    "public.sexo_animal": {
+      "name": "sexo_animal",
+      "schema": "public",
+      "values": [
+        "Macho",
+        "Hembra",
+        "Desconocido"
+      ]
+    },
+    "public.tamano_animal": {
+      "name": "tamano_animal",
+      "schema": "public",
+      "values": [
+        "Pequeno",
+        "Mediano",
+        "Grande"
+      ]
+    },
+    "public.tipo_requisito_sanitario": {
+      "name": "tipo_requisito_sanitario",
+      "schema": "public",
+      "values": [
+        "Vacuna",
+        "Desparasitacion",
+        "ExamenClinico",
+        "Esterilizacion"
+      ]
+    },
+    "public.tipo_verificacion_seguimiento": {
+      "name": "tipo_verificacion_seguimiento",
+      "schema": "public",
+      "values": [
+        "VisitaPresencial",
+        "Videollamada",
+        "ReporteFotografico"
+      ]
+    },
+    "public.tipo_vivienda": {
+      "name": "tipo_vivienda",
+      "schema": "public",
+      "values": [
+        "Casa",
+        "Departamento",
+        "Quinta",
+        "Otro"
+      ]
+    },
+    "public.urgencia_rescate": {
+      "name": "urgencia_rescate",
+      "schema": "public",
+      "values": [
+        "Baja",
+        "Media",
+        "Alta",
+        "Critica"
+      ]
+    }
+  },
+  "schemas": {},
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

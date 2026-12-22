@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#0D9488" />
+  <circle cx="10.25" cy="12" r="2.25" fill="#FFFFFF" />
+  <circle cx="14.25" cy="8.75" r="2.25" fill="#FFFFFF" />
+  <circle cx="19.25" cy="9.25" r="2.25" fill="#FFFFFF" />
+  <circle cx="22.5" cy="13" r="2.15" fill="#FFFFFF" />
+  <path
+    d="M16 14.5c-3.1 0-5.75 2.45-5.75 5.25 0 1.85 1.4 3.25 3.25 3.25 1.05 0 1.75-.45 2.5-.45s1.45.45 2.5.45c1.85 0 3.25-1.4 3.25-3.25 0-2.8-2.65-5.25-5.75-5.25Z"
+    fill="#FFFFFF"
+  />
+</svg>

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src"
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "drizzle.config.ts",
+    "src/db/migrate.ts",
+    "src/db/seed.ts",
+    "test",
+    "**/*spec.ts"
+  ]
+}

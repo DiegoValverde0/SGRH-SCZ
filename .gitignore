@@ -1,0 +1,11 @@
+node_modules
+dist
+.next
+.env
+.env.local
+.env.*.local
+coverage
+*.log
+.turbo
+*.tsbuildinfo
+diego.valverde.docx
