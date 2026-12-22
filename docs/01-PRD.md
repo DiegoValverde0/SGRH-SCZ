@@ -92,7 +92,7 @@ Las redes de rescate y refugios de animales en Santa Cruz de la Sierra operan ha
 ---
 
 ## 6. Documentación Relacionada
-- **Historias de usuario y casos de uso detallados (`HU-01`..`HU-16`, `CU-01`..`CU-16`):** [08-CASOS-DE-USO-E-HISTORIAS-USUARIO.md](08-CASOS-DE-USO-E-HISTORIAS-USUARIO.md)
+- **Historias de usuario y casos de uso detallados (`HU-01`..`HU-21`, `CU-01`..`CU-21`):** [08-CASOS-DE-USO-E-HISTORIAS-USUARIO.md](08-CASOS-DE-USO-E-HISTORIAS-USUARIO.md)
 - **Especificación SRS y FSM:** [02-SRS.md](02-SRS.md)
 - **Catálogo de módulos y endpoints REST:** [07-MODULOS-Y-API.md](07-MODULOS-Y-API.md)
-- **Patrón de diseño Strategy (10 familias):** [06-PATRON-STRATEGY.md](06-PATRON-STRATEGY.md)
+- **Patrón de diseño Strategy (10 familias backend + 2 registros UI):** [06-PATRON-STRATEGY.md](06-PATRON-STRATEGY.md)
